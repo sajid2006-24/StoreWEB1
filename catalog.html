@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — Scentorium BD · Luxury Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./photos/fcf7010b-7b6c-4e13-98f2-b3615d4d8bdb.png">
+<link rel="stylesheet" href="catalog.css">
+<style>
+/* ═══════════════════════════════════════════════════
+   JOMASHOP-STYLE SIDEBAR FILTER — SCENTORIUM BD
+═══════════════════════════════════════════════════ */
+
+/* ── Layout: sidebar + grid ── */
+.catalog-layout {
+  max-width:1420px;margin:0 auto;padding:24px 28px 60px;
+  display:grid;grid-template-columns:256px 1fr;gap:24px;align-items:start;
+}
+
+/* ── SIDEBAR ── */
+.filter-sidebar {
+  position:sticky;top:130px;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid var(--bdr);border-radius:var(--rl);
+  overflow:hidden;
+}
+
+.sidebar-head {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;border-bottom:1.5px solid var(--bdr);
+  background:rgba(10,186,181,.06);
+}
+.sidebar-head-title {
+  font-size:.72rem;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--t);
+  display:flex;align-items:center;gap:7px;
+}
+.sidebar-clear {
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--txl);
+  cursor:pointer;padding:4px 10px;border-radius:5px;
+  border:1.5px solid transparent;transition:all .2s;
+}
+.sidebar-clear:hover { border-color:var(--bdr);color:var(--t);background:var(--tp); }
+.sidebar-clear.has-filters { color:var(--t);border-color:rgba(10,186,181,.3); }
+
+/* ── Active filter chips ── */
+.active-filters {
+  padding:12px 16px;border-bottom:1.5px solid var(--bdr);
+  display:flex;flex-wrap:wrap;gap:5px;
+}
+.active-filters:empty { display:none; }
+.afc {
+  display:flex;align-items:center;gap:5px;
+  padding:3px 9px 3px 10px;border-radius:12px;
+  background:rgba(10,186,181,.1);border:1.5px solid rgba(10,186,181,.25);
+  font-size:.65rem;font-weight:700;color:var(--td);
+  cursor:pointer;transition:all .2s;
+}
+.afc:hover { background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3);color:#ef4444; }
+.afc svg { flex-shrink:0; }
+
+/* ── Filter section ── */
+.fs {
+  border-bottom:1.5px solid var(--bdr);
+}
+.fs:last-child { border-bottom:none; }
+
+.fs-toggle {
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;background:none;border:none;font-family:inherit;
+  text-align:left;transition:background .15s;
+}
+.fs-toggle:hover { background:rgba(10,186,181,.04); }
+
+.fs-title {
+  font-size:.71rem;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--tx);
+}
+.fs-meta {
+  display:flex;align-items:center;gap:7px;
+}
+.fs-count {
+  font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:8px;
+  background:rgba(10,186,181,.12);color:var(--t);min-width:18px;text-align:center;
+  display:none;
+}
+.fs-count.visible { display:inline-block; }
+.fs-chevron {
+  color:var(--txl);transition:transform .22s;flex-shrink:0;
+}
+.fs.open .fs-chevron { transform:rotate(180deg); }
+
+.fs-body {
+  max-height:0;overflow:hidden;
+  transition:max-height .3s ease;
+}
+.fs.open .fs-body { max-height:600px; }
+.fs-inner { padding:4px 16px 14px; }
+
+/* ── Search within filter ── */
+.fs-search {
+  display:flex;align-items:center;gap:7px;
+  background:#fff;border:1.5px solid var(--bdr);border-radius:7px;
+  height:32px;padding:0 10px;margin-bottom:10px;
+  transition:border-color .2s;
+}
+.fs-search:focus-within { border-color:var(--t); }
+.fs-search svg { color:var(--txl);flex-shrink:0; }
+.fs-search input {
+  flex:1;border:none;outline:none;background:none;
+  font-size:.75rem;font-family:inherit;color:var(--tx);
+}
+.fs-search input::placeholder { color:#aaa; }
+
+/* ── Checkbox rows ── */
+.fc-list { display:flex;flex-direction:column;gap:1px; }
+
+.fc-row {
+  display:flex;align-items:center;gap:9px;
+  padding:5px 6px;border-radius:7px;cursor:pointer;
+  transition:background .15s;position:relative;
+}
+.fc-row:hover { background:rgba(10,186,181,.07); }
+.fc-row input[type=checkbox] { display:none; }
+
+.fc-box {
+  width:16px;height:16px;border-radius:4px;flex-shrink:0;
+  border:1.5px solid var(--bdr);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.fc-row input:checked ~ .fc-box {
+  background:var(--t);border-color:var(--t);
+}
+.fc-box svg { display:none; }
+.fc-row input:checked ~ .fc-box svg { display:block; }
+
+.fc-label {
+  font-size:.78rem;color:var(--txm);flex:1;
+  transition:color .15s;line-height:1.3;
+}
+.fc-row input:checked ~ .fc-box ~ .fc-label { color:var(--tx);font-weight:600; }
+.fc-qty {
+  font-size:.65rem;font-weight:700;color:var(--txl);
+  background:rgba(0,0,0,.05);padding:1px 6px;border-radius:5px;
+}
+
+/* ── Price range ── */
+.price-range-wrap { padding:4px 2px 8px; }
+.price-inputs {
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;
+}
+.price-inp-wrap {
+  display:flex;flex-direction:column;gap:4px;
+}
+.price-inp-label { font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--txl);text-transform:uppercase; }
+.price-inp {
+  border:1.5px solid var(--bdr);border-radius:7px;
+  padding:6px 10px;font-size:.78rem;font-family:inherit;color:var(--tx);
+  background:#fff;outline:none;transition:border-color .2s;width:100%;
+}
+.price-inp:focus { border-color:var(--t); }
+
+.price-slider-wrap { position:relative;height:20px;margin:0 4px 8px; }
+.price-track {
+  position:absolute;top:50%;left:0;right:0;height:4px;
+  background:var(--bdr);border-radius:4px;transform:translateY(-50%);
+}
+.price-fill {
+  position:absolute;top:0;height:100%;
+  background:var(--t);border-radius:4px;
+}
+.price-thumb {
+  position:absolute;top:50%;width:16px;height:16px;
+  background:#fff;border:2.5px solid var(--t);border-radius:50%;
+  transform:translate(-50%,-50%);cursor:pointer;
+  transition:box-shadow .15s;z-index:2;
+}
+.price-thumb:hover,.price-thumb:active { box-shadow:0 0 0 4px rgba(10,186,181,.2); }
+.price-range-labels {
+  display:flex;justify-content:space-between;
+  font-size:.65rem;color:var(--txl);font-weight:600;
+}
+
+.price-preset-btns {
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px;
+}
+.price-preset {
+  padding:5px 0;border-radius:6px;font-size:.66rem;font-weight:700;
+  letter-spacing:.06em;border:1.5px solid var(--bdr);
+  background:rgba(255,255,255,.8);color:var(--txm);
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.price-preset:hover { border-color:var(--t);color:var(--t);background:var(--tp); }
+.price-preset.active { background:var(--t);border-color:var(--t);color:#fff; }
+
+/* ── Color swatches (concentration) ── */
+.conc-list { display:flex;flex-wrap:wrap;gap:6px;padding:4px 2px 6px; }
+.conc-opt {
+  padding:5px 12px;border-radius:6px;font-size:.65rem;font-weight:700;
+  letter-spacing:.08em;border:1.5px solid var(--bdr);
+  background:rgba(255,255,255,.8);color:var(--txm);
+  cursor:pointer;transition:all .2s;
+}
+.conc-opt:hover { border-color:var(--t);color:var(--t); }
+.conc-opt.active { background:var(--t);border-color:var(--t);color:#fff; }
+
+/* ── Rating stars ── */
+.rating-row {
+  display:flex;align-items:center;gap:8px;
+  padding:5px 6px;border-radius:7px;cursor:pointer;
+  transition:background .15s;
+}
+.rating-row:hover { background:rgba(10,186,181,.07); }
+.rating-row input[type=radio] { display:none; }
+.stars { display:flex;gap:2px; }
+.star { color:#e2c97e;font-size:.9rem; }
+.star.empty { color:var(--bdr); }
+.rating-label { font-size:.73rem;color:var(--txl); }
+.rating-row input:checked ~ .stars ~ .rating-label { color:var(--tx);font-weight:600; }
+.rating-row input:checked ~ .stars .star { filter:none; }
+
+/* ── Show more toggle ── */
+.show-more-btn {
+  width:100%;padding:7px;border-radius:6px;border:1.5px dashed var(--bdr);
+  background:none;font-size:.68rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--txl);cursor:pointer;margin-top:6px;
+  transition:all .2s;
+}
+.show-more-btn:hover { border-color:var(--t);color:var(--t);background:var(--tp); }
+
+/* ══ MAIN CONTENT AREA ══ */
+.catalog-main {}
+
+/* ── Top bar (sort + view + count) ── */
+.cat-topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:18px;flex-wrap:wrap;
+}
+.cat-topbar-left {
+  display:flex;align-items:center;gap:10px;
+}
+.cat-tb-count {
+  font-size:.8rem;color:var(--txl);font-weight:600;
+}
+.cat-tb-sep { color:var(--bdr); }
+.active-chips-row {
+  display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+}
+.cat-topbar-right {
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.sort-wrap {
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.85);border:1.5px solid var(--bdr);
+  border-radius:8px;padding:0 12px;height:36px;
+  transition:border-color .2s;
+}
+.sort-wrap:focus-within { border-color:var(--t); }
+.sort-wrap svg { color:var(--t);flex-shrink:0; }
+.sort-wrap select {
+  border:none;background:none;outline:none;
+  font-size:.78rem;color:var(--tx);cursor:pointer;
+  font-family:inherit;
+}
+.view-btns { display:flex;gap:4px; }
+.view-btn {
+  width:36px;height:36px;border-radius:7px;
+  border:1.5px solid var(--bdr);background:rgba(255,255,255,.85);
+  color:var(--txl);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;
+}
+.view-btn.active,.view-btn:hover { border-color:var(--t);color:var(--t);background:var(--tp); }
+
+/* ── Mobile filter toggle ── */
+.mob-filter-toggle {
+  display:none;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:8px;border:1.5px solid var(--bdr);
+  background:rgba(255,255,255,.85);font-size:.76rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--txm);cursor:pointer;transition:all .2s;
+  position:relative;
+}
+.mob-filter-toggle:hover { border-color:var(--t);color:var(--t); }
+.mob-filter-badge {
+  position:absolute;top:-6px;right:-6px;
+  width:18px;height:18px;background:var(--t);color:#fff;
+  font-size:.6rem;font-weight:700;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+}
+.mob-filter-badge.show { display:flex; }
+
+/* ── Mobile sidebar overlay ── */
+.sidebar-overlay {
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);
+  z-index:400;backdrop-filter:blur(2px);
+}
+.sidebar-overlay.open { display:block; }
+.sidebar-close-btn {
+  display:none;width:100%;padding:12px;
+  border:none;background:var(--t);color:#fff;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;font-family:inherit;
+}
+
+/* ── List view ── */
+.cat-grid.list-view {
+  grid-template-columns:1fr !important;
+  gap:10px;
+}
+.cat-grid.list-view .cpc {
+  display:grid;grid-template-columns:120px 1fr;
+}
+.cat-grid.list-view .cpc-img {
+  aspect-ratio:1;height:120px;
+}
+.cat-grid.list-view .cpc-info {
+  display:flex;flex-direction:column;justify-content:center;
+  padding:16px;
+}
+.cat-grid.list-view .cpc-name {
+  font-size:1.05rem;margin-bottom:6px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .catalog-layout { grid-template-columns:1fr;padding:16px; }
+  .filter-sidebar {
+    position:fixed;left:-290px;top:0;bottom:0;width:280px;
+    z-index:450;border-radius:0;overflow-y:auto;
+    transition:left .3s ease;
+    border-right:1.5px solid var(--bdr);
+  }
+  .filter-sidebar.mob-open { left:0; }
+  .mob-filter-toggle { display:flex; }
+  .sidebar-close-btn { display:block; }
+  .catalog-layout { display:block; }
+  .catalog-main { padding-top:0; }
+}
+@media(max-width:680px){
+  .catalog-layout { padding:12px 14px; }
+  .cat-topbar { gap:8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="mbar">
+  <div class="mtrack">
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Use Code SCENTORIUM15 for 15% Off First Order</span>
+    <span>50,000+ Happy Clients Across Bangladesh</span>
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Use Code SCENTORIUM15 for 15% Off First Order</span>
+    <span>50,000+ Happy Clients Across Bangladesh</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="index.html" class="logo"><span class="logo-n">Scentorium BD</span></a>
+    <div class="srch">
+      <svg class="srch-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="srch-in" type="text" id="catSearch" placeholder="Search for product or brands..." oninput="filterCatalog()">
+    </div>
+    <div class="hacts">
+      <button class="hact" id="acctBtn" type="button" data-panel="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </button>
+      <button class="hact" id="wishlistBtn" type="button" data-panel="wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="hbadge" id="wishlistCount">0</div>
+        Wishlist
+      </button>
+      <button class="hact" id="cartBtn" type="button" data-panel="cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="hbadge" id="cartCount">0</div>
+        Cart
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="nav-a" href="index.html">HOME</a>
+    <a class="nav-a on" href="catalog.html">CATALOG</a>
+    <a class="nav-a" href="catalog.html?cat=men">FOR HIM</a>
+    <a class="nav-a" href="catalog.html?cat=women">FOR HER</a>
+    <a class="nav-a" href="catalog.html?cat=unisex">UNISEX</a>
+    <a class="nav-a" href="catalog.html?cat=niche">NICHE</a>
+    <a class="nav-a" href="catalog.html?cat=designer">DESIGNER</a>
+    <a class="nav-a nav-sale" href="catalog.html?tag=sale">SALE</a>
+    <a class="nav-a" href="contact.html">CONTACT</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB + PAGE HEADER -->
+<div class="cat-head-wrap">
+  <div class="cat-head-inner">
+    <div class="bcrumb">
+      <a href="index.html">Home</a>
+      <span class="bsep">›</span>
+      <span id="bcrumbLabel">All Fragrances</span>
+    </div>
+    <div class="cat-title-row">
+      <div>
+        <p class="ey" id="catEyebrow">Our Collection</p>
+        <h1 class="cat-h1" id="catTitle">All Fragrances</h1>
+      </div>
+      <div class="cat-result-info">
+        <span id="resultCount" class="cat-count">0 products</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobFilter()"></div>
+
+<!-- CATALOG LAYOUT: SIDEBAR + MAIN -->
+<div class="catalog-layout">
+
+  <!-- ═══ SIDEBAR FILTER PANEL ═══ -->
+  <aside class="filter-sidebar" id="filterSidebar">
+
+    <!-- Mobile close -->
+    <button class="sidebar-close-btn" onclick="closeMobFilter()">
+      ✕ &nbsp;Close Filters
+    </button>
+
+    <!-- Header -->
+    <div class="sidebar-head">
+      <div class="sidebar-head-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="6" x2="11" y2="6"/><line x1="4" y1="12" x2="11" y2="12"/><line x1="4" y1="18" x2="11" y2="18"/><circle cx="16" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+        Filter By
+      </div>
+      <button class="sidebar-clear" id="sidebarClearBtn" onclick="clearFilters()">Clear All</button>
+    </div>
+
+    <!-- Active filter chips -->
+    <div class="active-filters" id="activeFilterChips"></div>
+
+    <!-- ── SECTION: Category / Gender ── -->
+    <div class="fs open" id="fs-cat">
+      <button class="fs-toggle" onclick="toggleSection('fs-cat')">
+        <span class="fs-title">Gender</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-cat-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="fc-list" id="fc-cat-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Brand ── -->
+    <div class="fs open" id="fs-brand">
+      <button class="fs-toggle" onclick="toggleSection('fs-brand')">
+        <span class="fs-title">Brand</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-brand-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="fs-search">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search brands…" id="brandSearch" oninput="filterBrandList()">
+          </div>
+          <div class="fc-list" id="fc-brand-list">
+            <!-- populated by JS -->
+          </div>
+          <button class="show-more-btn" id="brandShowMore" onclick="toggleBrandShowMore()">Show More Brands</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Price Range ── -->
+    <div class="fs open" id="fs-price">
+      <button class="fs-toggle" onclick="toggleSection('fs-price')">
+        <span class="fs-title">Price (BDT)</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-price-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="price-range-wrap">
+            <div class="price-inputs">
+              <div class="price-inp-wrap">
+                <span class="price-inp-label">Min</span>
+                <input class="price-inp" type="number" id="priceMin" placeholder="0" min="0" oninput="onPriceInputChange()">
+              </div>
+              <div class="price-inp-wrap">
+                <span class="price-inp-label">Max</span>
+                <input class="price-inp" type="number" id="priceMax" placeholder="50,000" min="0" oninput="onPriceInputChange()">
+              </div>
+            </div>
+            <!-- Dual-range slider -->
+            <div class="price-slider-wrap" id="priceSliderWrap">
+              <div class="price-track">
+                <div class="price-fill" id="priceFill"></div>
+              </div>
+              <div class="price-thumb" id="priceThumbMin" title="Min price"></div>
+              <div class="price-thumb" id="priceThumbMax" title="Max price"></div>
+            </div>
+            <div class="price-range-labels">
+              <span>BDT 0</span>
+              <span>BDT 50,000</span>
+            </div>
+            <div class="price-preset-btns">
+              <button class="price-preset" data-min="0" data-max="5000" onclick="applyPricePreset(this)">Under 5K</button>
+              <button class="price-preset" data-min="5000" data-max="10000" onclick="applyPricePreset(this)">5K – 10K</button>
+              <button class="price-preset" data-min="10000" data-max="20000" onclick="applyPricePreset(this)">10K – 20K</button>
+              <button class="price-preset" data-min="20000" data-max="50000" onclick="applyPricePreset(this)">20K+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Concentration ── -->
+    <div class="fs open" id="fs-conc">
+      <button class="fs-toggle" onclick="toggleSection('fs-conc')">
+        <span class="fs-title">Concentration</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-conc-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="conc-list" id="fc-conc-list">
+            <button class="conc-opt" data-conc="Extrait de Parfum" onclick="toggleConc(this)">Extrait / Pure</button>
+            <button class="conc-opt" data-conc="EDP" onclick="toggleConc(this)">EDP</button>
+            <button class="conc-opt" data-conc="EDT" onclick="toggleConc(this)">EDT</button>
+            <button class="conc-opt" data-conc="EDC" onclick="toggleConc(this)">EDC</button>
+            <button class="conc-opt" data-conc="Parfum Oil" onclick="toggleConc(this)">Parfum Oil</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Fragrance Type / Tag ── -->
+    <div class="fs open" id="fs-type">
+      <button class="fs-toggle" onclick="toggleSection('fs-type')">
+        <span class="fs-title">Fragrance Type</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-type-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="fc-list">
+            <label class="fc-row"><input type="checkbox" name="ftype" value="niche" onchange="onTagCheck(this)"><div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div><span class="fc-label">Niche & Rare</span><span class="fc-qty" id="qty-niche"></span></label>
+            <label class="fc-row"><input type="checkbox" name="ftype" value="designer" onchange="onTagCheck(this)"><div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div><span class="fc-label">Designer</span><span class="fc-qty" id="qty-designer"></span></label>
+            <label class="fc-row"><input type="checkbox" name="ftype" value="sale" onchange="onTagCheck(this)"><div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div><span class="fc-label">On Sale</span><span class="fc-qty" id="qty-sale"></span></label>
+            <label class="fc-row"><input type="checkbox" name="ftype" value="new" onchange="onTagCheck(this)"><div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div><span class="fc-label">New Arrivals</span><span class="fc-qty" id="qty-new"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: Volume ── -->
+    <div class="fs" id="fs-vol">
+      <button class="fs-toggle" onclick="toggleSection('fs-vol')">
+        <span class="fs-title">Volume</span>
+        <span class="fs-meta">
+          <span class="fs-count" id="fc-vol-count"></span>
+          <svg class="fs-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+      <div class="fs-body">
+        <div class="fs-inner">
+          <div class="fc-list" id="fc-vol-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="catalog-main">
+
+    <!-- Top bar -->
+    <div class="cat-topbar">
+      <div class="cat-topbar-left">
+        <!-- Mobile filter toggle -->
+        <button class="mob-filter-toggle" onclick="openMobFilter()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="6" x2="11" y2="6"/><line x1="4" y1="12" x2="11" y2="12"/><line x1="4" y1="18" x2="11" y2="18"/><circle cx="16" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+          Filters
+          <span class="mob-filter-badge" id="mobFilterBadge"></span>
+        </button>
+        <span class="cat-tb-count" id="topbarCount">0 products</span>
+      </div>
+      <div class="cat-topbar-right">
+        <div class="sort-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+          <select id="sortSelect" onchange="filterCatalog()">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name-asc">Name: A → Z</option>
+            <option value="sale">Sale First</option>
+            <option value="new">New Arrivals First</option>
+          </select>
+        </div>
+        <div class="view-btns">
+          <button class="view-btn active" id="viewGrid" onclick="setView('grid')" title="Grid view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="viewList" onclick="setView('list')" title="List view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="cat-grid" id="catalogGrid"></div>
+    <div class="cat-empty" id="catEmpty" style="display:none">
+      <div class="cat-empty-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <p class="cat-empty-title">No fragrances found</p>
+      <p class="cat-empty-sub">Try adjusting your filters or search term.</p>
+      <button class="cat-empty-btn" onclick="clearFilters()">Clear All Filters</button>
+    </div>
+
+  </div><!-- /catalog-main -->
+</div><!-- /catalog-layout -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ftb">
+    <div class="ftrust">
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><strong>100% Authentic</strong> Guaranteed</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span><strong>Fast Delivery</strong> Nationwide</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg><span><strong>Easy Returns</strong> 7-Day</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg><span><strong>Expert Support</strong> Chat / Call</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span><strong>Gift Packaging</strong> Complimentary</span></div>
+    </div>
+  </div>
+  <div class="fmain">
+    <div>
+      <div class="fbl"><div class="flic">S</div><span class="fbname">Scentorium BD</span></div>
+      <p class="ftag">Bangladesh's most trusted destination for 100% authentic luxury fragrances.</p>
+      <div class="fsocs">
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">Quick Links</div>
+      <div class="flinks">
+        <a href="index.html" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+        <a href="catalog.html?cat=men" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>For Him</a>
+        <a href="catalog.html?cat=women" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M7 8h10"/><circle cx="12" cy="8" r="4"/></svg>For Her</a>
+        <a href="catalog.html?tag=sale" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 11 23l-9-9 9.6-9.6a2 2 0 0 1 1.4-.6H20v6.9a2 2 0 0 1-.6 1.4z"/><circle cx="16" cy="8" r="1.8"/></svg>Sale</a>
+        <a href="contact.html" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">Customer Service</div>
+      <div class="flinks">
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Track My Order</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>Returns & Exchanges</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Shipping Info</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">Get in Touch</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg><a href="tel:+8801700000000" style="font-size:.8rem;color:var(--txl)">+880 1700-000000</a></div>
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:hello@scentorium.com.bd" style="font-size:.8rem;color:var(--txl)">hello@scentorium.com.bd</a></div>
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="font-size:.8rem;color:var(--txl)">Sat–Thu: 10am–8pm</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Scentorium BD. All rights reserved.</span>
+    <div class="fpays"><div class="fpay">bKash</div><div class="fpay">Nagad</div><div class="fpay">Visa</div><div class="fpay">Mastercard</div><div class="fpay">COD</div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801933038706" class="wa" target="_blank" rel="noopener">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   SCENTORIUM BD — CATALOG + JOMASHOP FILTER ENGINE
+═══════════════════════════════════════════════════════ */
+
+const CAT_LOCAL_IMAGES = [
+  './photos/afnan-mens-9pm-edp-spray-50-oz-fragrances-6290171075769.jpg',
+  './photos/afnan-unisex-9pm-elixir-extrait-de-parfum-spray-34-oz-fragrances-6290171075738_2.jpg',
+  './photos/afnan-unisex-9am-dive-edp-spray-34-oz-fragrances-6290171072836_2.jpg',
+  './photos/armaf-unisex-odyssey-toffee-coffee-edp-spray-34-oz-fragrances-6295199807705.jpg',
+  './photos/armaf-ladies-odyssey-candee-edp-spray-20-oz-fragrances-6295199800744.jpg',
+  './photos/burberry-mens-hero-edp-spray-34-oz-fragrances-3614228838016_2.jpg',
+  './photos/burberry-ladies-her-elixir-edp-spray-169-oz-fragrances-3616304061936.jpg',
+  './photos/bvlgari-mens-pour-homme-edp-spray-34-oz-fragrances-783320421297.jpg',
+  './photos/bvlgari-aqua-bvlgari-edt-spray-w-stand-tester-33-oz-m-783320916533.jpg',
+  './photos/carolina-herrera-ladies-good-girl-edp-spray-27-oz-fragrances-8411061026342.jpg',
+  './photos/carolina-herrera-ladies-good-girl-edp-34-oz-fragrances-8411061024164.jpg',
+  './photos/christian-dior-mens-sauvage-elixir-spray-34-oz-fragrances-3348901640916.jpg',
+  './photos/creed-unisex-centaurus-edp-spray-33-oz-fragrances-3508440001337_2.jpg',
+  './photos/creed-original-santal-creed-edp-spray-33-oz-100-ml-u-3508441001107.jpg',
+  './photos/dior-mens-sauvage-edp-spray-68-oz-fragrances-3348901428545.jpg',
+  './photos/dolce-and-gabbana-mens-devotion-pour-homme-parfum-34-oz-fragrances-8057971188116.jpg',
+  './photos/dolce-and-gabbana-mens-light-blue-edt-spray-34-oz-fragrances-8057971188116.jpg',
+  './photos/the-one-men-by-dolce-gabbana-edp-spray-34-oz-100-ml-m-3423473021360_2.jpg',
+  './photos/lattafa-mens-asad-edp-spray-34-oz-fragrances-6291108735411.jpg',
+  './photos/lattafa-unisex-khamrah-qahwa-edp-spray-34-oz-fragrances-6290360593661.jpg',
+];
+
+const CAT_PRODUCTS = [
+  {br:'CHANEL',    n:"No.5 Eau de Parfum",         p:14500, v:'100ml', badge:'new',  cat:'women'},
+  {br:'TOM FORD',  n:'Oud Wood',                    p:22000, v:'50ml',  badge:'sale', was:26000, cat:'unisex'},
+  {br:'CREED',     n:'Aventus',                     p:28500, v:'100ml', cat:'men'},
+  {br:'DIOR',      n:'Sauvage Elixir',              p:16800, v:'60ml',  badge:'new',  cat:'men'},
+  {br:'BYREDO',    n:"Bal d'Afrique",               p:19500, v:'100ml', cat:'unisex'},
+  {br:'HERMÈS',    n:"Terre d'Hermès",              p:13200, v:'75ml',  cat:'men'},
+  {br:'JO MALONE', n:'Wood Sage & Sea Salt',        p:11800, v:'30ml',  badge:'new',  cat:'unisex'},
+  {br:'YSL',       n:'Black Opium',                 p:12500, v:'90ml',  badge:'sale', was:14500, cat:'women'},
+  {br:'GUERLAIN',  n:'Mon Guerlain',                p:11200, v:'50ml',  cat:'women'},
+  {br:'MFK',       n:'Baccarat Rouge 540',          p:32000, v:'70ml',  badge:'new',  cat:'unisex', tag:'niche'},
+  {br:'AMOUAGE',   n:'Interlude Man',               p:24500, v:'100ml', cat:'men',   tag:'niche'},
+  {br:'LE LABO',   n:'Santal 33',                   p:21500, v:'50ml',  cat:'unisex', tag:'niche'},
+  {br:'DIPTYQUE',  n:'Do Son',                      p:14800, v:'75ml',  badge:'new',  cat:'women'},
+  {br:'PDM',       n:'Layton',                      p:18900, v:'125ml', cat:'men',   tag:'designer'},
+  {br:'XERJOFF',   n:'Naxos',                       p:26500, v:'50ml',  cat:'men',   tag:'niche'},
+  {br:'BULGARI',   n:'Man in Black',                p:9800,  v:'60ml',  badge:'sale', was:11500, cat:'men', tag:'designer'},
+  {br:'PRADA',     n:'Luna Rossa Ocean',            p:10500, v:'100ml', cat:'men',   tag:'designer'},
+  {br:'BURBERRY',  n:'Her Elixir de Parfum',        p:8900,  v:'50ml',  badge:'new',  cat:'women', tag:'designer'},
+  {br:'VERSACE',   n:'Eros Flame',                  p:8200,  v:'100ml', cat:'men',   tag:'designer'},
+  {br:'ARMANI',    n:'Sì Passione',                 p:9500,  v:'50ml',  cat:'women', tag:'designer'},
+  {br:'GIVENCHY',  n:"L'Interdit",                  p:10200, v:'80ml',  badge:'sale', was:12000, cat:'women', tag:'designer'},
+  {br:'VALENTINO', n:'Born in Roma',                p:11500, v:'100ml', cat:'unisex', tag:'designer'},
+  {br:'LANCÔME',   n:'La Vie Est Belle',            p:9800,  v:'75ml',  cat:'women', tag:'designer'},
+  {br:'GUCCI',     n:'Flora Gorgeous Gardenia',     p:8700,  v:'50ml',  badge:'new',  cat:'women', tag:'designer'},
+  {br:"PENHALIGON'S",n:'Halfeti',                   p:22000, v:'75ml',  cat:'unisex', tag:'niche'},
+  {br:'FREDERIC MALLE',n:'Portrait of a Lady',      p:29500, v:'100ml', cat:'women', tag:'niche'},
+  {br:'ROJA DOVE', n:'Enigma',                      p:45000, v:'100ml', cat:'unisex', tag:'niche'},
+  {br:'INITIO',    n:'Oud for Greatness',           p:27000, v:'90ml',  cat:'men',   tag:'niche'},
+  {br:'KILIAN',    n:'Black Phantom',               p:35000, v:'50ml',  badge:'new',  cat:'unisex', tag:'niche'},
+  {br:'MEMO',      n:'Irish Leather',               p:23500, v:'75ml',  badge:'new',  cat:'men',   tag:'niche'},
+  {br:'LATTAFA',   n:'Badee Al Oud',                p:3800,  v:'100ml', badge:'sale', was:4500, cat:'unisex'},
+  {br:'AL HARAMAIN',n:'Amber Oud',                  p:4500,  v:'60ml',  cat:'unisex'},
+  {br:'NISHANE',   n:'Hacivat',                     p:21000, v:'100ml', cat:'unisex', tag:'niche'},
+  {br:'HOUSE OF OUD',n:'Gold Tree',                 p:19800, v:'75ml',  cat:'unisex', tag:'niche'},
+  {br:'TIZIANA TERENZI',n:'Kirke',                  p:31000, v:'100ml', cat:'unisex', tag:'niche'},
+  {br:'ETAT LIBRE', n:'Remarkable People',          p:17500, v:'100ml', cat:'unisex', tag:'niche'},
+  {br:'FRAGRANCE ONE',n:'Office for Men',           p:7200,  v:'60ml',  cat:'men'},
+  {br:'HISTOIRES DP',n:'1740',                      p:16000, v:'120ml', cat:'men',   tag:'niche'},
+  {br:'VILHELM',   n:'Sweet Sweet Country',         p:14200, v:'50ml',  badge:'new',  cat:'women', tag:'niche'},
+  {br:'NICHE JUNKIE',n:'Oud & Agarwood',            p:8500,  v:'60ml',  cat:'men',   tag:'niche'},
+];
+
+function productImg(seed) {
+  return CAT_LOCAL_IMAGES[seed % CAT_LOCAL_IMAGES.length];
+}
+
+/* ═══ FILTER STATE ═══ */
+const state = {
+  cats: new Set(),       // gender/category
+  brands: new Set(),     // brand checkboxes
+  tags: new Set(),       // fragrance type (niche/designer/sale/new badge)
+  vols: new Set(),       // volume
+  concs: new Set(),      // concentration
+  priceMin: 0,
+  priceMax: 50000,
+  sort: 'default',
+  search: '',
+  view: 'grid',
+};
+const PRICE_MAX = 50000;
+let brandShowAll = false;
+const BRAND_LIMIT = 8;
+
+/* ═══ SECTION TOGGLE ═══ */
+function toggleSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+/* ═══ MOBILE FILTER ═══ */
+function openMobFilter() {
+  document.getElementById('filterSidebar').classList.add('mob-open');
+  document.getElementById('sidebarOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobFilter() {
+  document.getElementById('filterSidebar').classList.remove('mob-open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ═══ VIEW MODE ═══ */
+function setView(v) {
+  state.view = v;
+  const grid = document.getElementById('catalogGrid');
+  document.getElementById('viewGrid').classList.toggle('active', v === 'grid');
+  document.getElementById('viewList').classList.toggle('active', v === 'list');
+  if (v === 'list') grid.classList.add('list-view');
+  else grid.classList.remove('list-view');
+}
+
+/* ═══ PRICE SLIDER ═══ */
+let isDragging = null;
+
+function initPriceSlider() {
+  const wrap = document.getElementById('priceSliderWrap');
+  const thumbMin = document.getElementById('priceThumbMin');
+  const thumbMax = document.getElementById('priceThumbMax');
+
+  function updateSlider() {
+    const pct1 = (state.priceMin / PRICE_MAX) * 100;
+    const pct2 = (state.priceMax / PRICE_MAX) * 100;
+    thumbMin.style.left = pct1 + '%';
+    thumbMax.style.left = pct2 + '%';
+    document.getElementById('priceFill').style.left = pct1 + '%';
+    document.getElementById('priceFill').style.width = (pct2 - pct1) + '%';
+    document.getElementById('priceMin').value = state.priceMin || '';
+    document.getElementById('priceMax').value = state.priceMax >= PRICE_MAX ? '' : state.priceMax;
+  }
+
+  function getPos(e, el) {
+    const rect = el.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    return Math.max(0, Math.min(1, x / rect.width));
+  }
+
+  function onMove(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    const pct = getPos(e, wrap);
+    const val = Math.round(pct * PRICE_MAX / 500) * 500;
+    if (isDragging === 'min') {
+      state.priceMin = Math.min(val, state.priceMax - 500);
+    } else {
+      state.priceMax = Math.max(val, state.priceMin + 500);
+    }
+    updateSlider();
+    updatePricePresetHighlight();
+    filterCatalog();
+  }
+
+  thumbMin.addEventListener('mousedown',  () => isDragging = 'min');
+  thumbMax.addEventListener('mousedown',  () => isDragging = 'max');
+  thumbMin.addEventListener('touchstart', () => isDragging = 'min', { passive:true });
+  thumbMax.addEventListener('touchstart', () => isDragging = 'max', { passive:true });
+
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove, { passive:false });
+  document.addEventListener('mouseup',  () => isDragging = null);
+  document.addEventListener('touchend', () => isDragging = null);
+
+  updateSlider();
+}
+
+function onPriceInputChange() {
+  const mn = parseInt(document.getElementById('priceMin').value) || 0;
+  const mx = parseInt(document.getElementById('priceMax').value) || PRICE_MAX;
+  state.priceMin = Math.max(0, Math.min(mn, PRICE_MAX));
+  state.priceMax = Math.max(state.priceMin + 500, Math.min(mx, PRICE_MAX));
+
+  const pct1 = (state.priceMin / PRICE_MAX) * 100;
+  const pct2 = (state.priceMax / PRICE_MAX) * 100;
+  document.getElementById('priceThumbMin').style.left = pct1 + '%';
+  document.getElementById('priceThumbMax').style.left = pct2 + '%';
+  document.getElementById('priceFill').style.left = pct1 + '%';
+  document.getElementById('priceFill').style.width = (pct2 - pct1) + '%';
+  updatePricePresetHighlight();
+  filterCatalog();
+}
+
+function applyPricePreset(btn) {
+  state.priceMin = parseInt(btn.dataset.min);
+  state.priceMax = parseInt(btn.dataset.max);
+  document.getElementById('priceMin').value = state.priceMin || '';
+  document.getElementById('priceMax').value = state.priceMax >= PRICE_MAX ? '' : state.priceMax;
+  const pct1 = (state.priceMin / PRICE_MAX) * 100;
+  const pct2 = (state.priceMax / PRICE_MAX) * 100;
+  document.getElementById('priceThumbMin').style.left = pct1 + '%';
+  document.getElementById('priceThumbMax').style.left = pct2 + '%';
+  document.getElementById('priceFill').style.left = pct1 + '%';
+  document.getElementById('priceFill').style.width = (pct2 - pct1) + '%';
+  updatePricePresetHighlight();
+  filterCatalog();
+}
+
+function updatePricePresetHighlight() {
+  document.querySelectorAll('.price-preset').forEach(btn => {
+    const mn = parseInt(btn.dataset.min);
+    const mx = parseInt(btn.dataset.max);
+    btn.classList.toggle('active', state.priceMin === mn && state.priceMax === mx);
+  });
+}
+
+/* ═══ CATEGORY CHECKBOXES ═══ */
+function buildCatList() {
+  const cats = [
+    { val:'men',    label:'For Him' },
+    { val:'women',  label:'For Her' },
+    { val:'unisex', label:'Unisex' },
+  ];
+  const container = document.getElementById('fc-cat-list');
+  container.innerHTML = cats.map(c => {
+    const count = CAT_PRODUCTS.filter(p => p.cat === c.val).length;
+    return `<label class="fc-row">
+      <input type="checkbox" name="fcat" value="${c.val}" onchange="onCatCheck(this)">
+      <div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div>
+      <span class="fc-label">${c.label}</span>
+      <span class="fc-qty">${count}</span>
+    </label>`;
+  }).join('');
+}
+
+function onCatCheck(cb) {
+  if (cb.checked) state.cats.add(cb.value);
+  else state.cats.delete(cb.value);
+  filterCatalog();
+}
+
+/* ═══ BRAND CHECKBOXES ═══ */
+function buildBrandList() {
+  const brands = [...new Set(CAT_PRODUCTS.map(p => p.br))].sort();
+  const container = document.getElementById('fc-brand-list');
+
+  function render(list) {
+    const visible = brandShowAll ? list : list.slice(0, BRAND_LIMIT);
+    container.innerHTML = visible.map(b => {
+      const count = CAT_PRODUCTS.filter(p => p.br === b).length;
+      return `<label class="fc-row">
+        <input type="checkbox" name="fbrand" value="${b}" ${state.brands.has(b)?'checked':''} onchange="onBrandCheck(this)">
+        <div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div>
+        <span class="fc-label">${b}</span>
+        <span class="fc-qty">${count}</span>
+      </label>`;
+    }).join('');
+    const btn = document.getElementById('brandShowMore');
+    if (list.length <= BRAND_LIMIT) { btn.style.display='none'; return; }
+    btn.style.display = '';
+    btn.textContent = brandShowAll ? 'Show Less' : `Show ${list.length - BRAND_LIMIT} More Brands`;
+  }
+
+  render(brands);
+  // store for search
+  document.getElementById('brandSearch')._allBrands = brands;
+}
+
+function filterBrandList() {
+  const q = document.getElementById('brandSearch').value.toLowerCase();
+  const all = document.getElementById('brandSearch')._allBrands || [];
+  const filtered = q ? all.filter(b => b.toLowerCase().includes(q)) : all;
+  const container = document.getElementById('fc-brand-list');
+  const visible = brandShowAll ? filtered : filtered.slice(0, BRAND_LIMIT);
+  container.innerHTML = visible.map(b => {
+    const count = CAT_PRODUCTS.filter(p => p.br === b).length;
+    return `<label class="fc-row">
+      <input type="checkbox" name="fbrand" value="${b}" ${state.brands.has(b)?'checked':''} onchange="onBrandCheck(this)">
+      <div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div>
+      <span class="fc-label">${b}</span>
+      <span class="fc-qty">${count}</span>
+    </label>`;
+  }).join('');
+  const btn = document.getElementById('brandShowMore');
+  btn.style.display = filtered.length <= BRAND_LIMIT ? 'none' : '';
+  if (btn.style.display !== 'none') btn.textContent = brandShowAll ? 'Show Less' : `Show ${filtered.length - BRAND_LIMIT} More`;
+}
+
+function toggleBrandShowMore() {
+  brandShowAll = !brandShowAll;
+  filterBrandList();
+}
+
+function onBrandCheck(cb) {
+  if (cb.checked) state.brands.add(cb.value);
+  else state.brands.delete(cb.value);
+  filterCatalog();
+}
+
+/* ═══ TAG CHECKBOXES ═══ */
+function buildTagQtys() {
+  document.getElementById('qty-niche').textContent    = CAT_PRODUCTS.filter(p => p.tag === 'niche').length;
+  document.getElementById('qty-designer').textContent = CAT_PRODUCTS.filter(p => p.tag === 'designer').length;
+  document.getElementById('qty-sale').textContent     = CAT_PRODUCTS.filter(p => p.badge === 'sale' || p.was).length;
+  document.getElementById('qty-new').textContent      = CAT_PRODUCTS.filter(p => p.badge === 'new').length;
+}
+
+function onTagCheck(cb) {
+  if (cb.checked) state.tags.add(cb.value);
+  else state.tags.delete(cb.value);
+  filterCatalog();
+}
+
+/* ═══ CONCENTRATION ═══ */
+function toggleConc(btn) {
+  const c = btn.dataset.conc;
+  if (state.concs.has(c)) { state.concs.delete(c); btn.classList.remove('active'); }
+  else { state.concs.add(c); btn.classList.add('active'); }
+  filterCatalog();
+}
+
+/* ═══ VOLUME CHECKBOXES ═══ */
+function buildVolList() {
+  const vols = [...new Set(CAT_PRODUCTS.map(p => p.v))].sort((a,b) => {
+    return parseInt(a) - parseInt(b);
+  });
+  const container = document.getElementById('fc-vol-list');
+  container.innerHTML = vols.map(v => {
+    const count = CAT_PRODUCTS.filter(p => p.v === v).length;
+    return `<label class="fc-row">
+      <input type="checkbox" name="fvol" value="${v}" onchange="onVolCheck(this)">
+      <div class="fc-box"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><polyline points="2 6 5 9 10 3" stroke="white" stroke-width="2.2"/></svg></div>
+      <span class="fc-label">${v}</span>
+      <span class="fc-qty">${count}</span>
+    </label>`;
+  }).join('');
+}
+
+function onVolCheck(cb) {
+  if (cb.checked) state.vols.add(cb.value);
+  else state.vols.delete(cb.value);
+  filterCatalog();
+}
+
+/* ═══ ACTIVE CHIPS ═══ */
+function updateActiveChips() {
+  const container = document.getElementById('activeFilterChips');
+  const chips = [];
+
+  state.cats.forEach(v => chips.push({ label: { men:'For Him', women:'For Her', unisex:'Unisex' }[v]||v, remove: () => { state.cats.delete(v); syncCheckbox('fcat',v,false); filterCatalog(); } }));
+  state.brands.forEach(v => chips.push({ label: v, remove: () => { state.brands.delete(v); syncCheckbox('fbrand',v,false); filterCatalog(); } }));
+  state.tags.forEach(v => chips.push({ label: { niche:'Niche', designer:'Designer', sale:'On Sale', new:'New' }[v]||v, remove: () => { state.tags.delete(v); syncCheckbox('ftype',v,false); filterCatalog(); } }));
+  state.vols.forEach(v => chips.push({ label: v, remove: () => { state.vols.delete(v); syncCheckbox('fvol',v,false); filterCatalog(); } }));
+  state.concs.forEach(v => chips.push({ label: v, remove: () => { state.concs.delete(v); document.querySelector(`.conc-opt[data-conc="${v}"]`)?.classList.remove('active'); filterCatalog(); } }));
+  if (state.priceMin > 0 || state.priceMax < PRICE_MAX) {
+    chips.push({ label: `BDT ${state.priceMin.toLocaleString()}–${state.priceMax >= PRICE_MAX ? '+' : state.priceMax.toLocaleString()}`, remove: () => { state.priceMin=0; state.priceMax=PRICE_MAX; document.getElementById('priceMin').value=''; document.getElementById('priceMax').value=''; initPriceSlider(); updatePricePresetHighlight(); filterCatalog(); } });
+  }
+  if (state.search) chips.push({ label: `"${state.search}"`, remove: () => { state.search=''; document.getElementById('catSearch').value=''; filterCatalog(); } });
+
+  container.innerHTML = chips.map((c,i) => `
+    <button class="afc" onclick="chipRemoveCallbacks[${i}]()">
+      ${c.label}
+      <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
+    </button>`).join('');
+
+  window.chipRemoveCallbacks = chips.map(c => c.remove);
+
+  // Clear button state
+  const hasFilters = chips.length > 0;
+  document.getElementById('sidebarClearBtn').classList.toggle('has-filters', hasFilters);
+
+  // Mobile badge
+  const badge = document.getElementById('mobFilterBadge');
+  badge.textContent = chips.length || '';
+  badge.classList.toggle('show', chips.length > 0);
+
+  // Section counters
+  updateSectionCounts();
+}
+
+function syncCheckbox(name, value, checked) {
+  const cb = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (cb) cb.checked = checked;
+}
+
+function updateSectionCounts() {
+  setFsCount('fc-cat-count',   state.cats.size);
+  setFsCount('fc-brand-count', state.brands.size);
+  setFsCount('fc-type-count',  state.tags.size);
+  setFsCount('fc-vol-count',   state.vols.size);
+  setFsCount('fc-conc-count',  state.concs.size);
+  const hasPriceFilter = state.priceMin > 0 || state.priceMax < PRICE_MAX;
+  setFsCount('fc-price-count', hasPriceFilter ? 1 : 0);
+}
+
+function setFsCount(id, n) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = n;
+  el.classList.toggle('visible', n > 0);
+}
+
+/* ═══ URL PARAMS ═══ */
+function readURLParams() {
+  const p = new URLSearchParams(location.search);
+  const cat = p.get('cat');
+  const tag = p.get('tag');
+  if (cat) {
+    state.cats.add(cat);
+    const cb = document.querySelector(`input[name="fcat"][value="${cat}"]`);
+    if (cb) cb.checked = true;
+  }
+  if (tag === 'sale') {
+    state.tags.add('sale');
+    const cb = document.querySelector(`input[name="ftype"][value="sale"]`);
+    if (cb) cb.checked = true;
+  } else if (tag === 'niche') {
+    state.tags.add('niche');
+    const cb = document.querySelector(`input[name="ftype"][value="niche"]`);
+    if (cb) cb.checked = true;
+  } else if (tag === 'designer') {
+    state.tags.add('designer');
+    const cb = document.querySelector(`input[name="ftype"][value="designer"]`);
+    if (cb) cb.checked = true;
+  }
+  updatePageHeader();
+}
+
+function updatePageHeader() {
+  const labels = {
+    men:      { title: 'Fragrances for Him', eyebrow: 'Masculine & Bold', crumb: 'For Him' },
+    women:    { title: 'Fragrances for Her', eyebrow: 'Feminine & Elegant', crumb: 'For Her' },
+    unisex:   { title: 'Unisex Fragrances',  eyebrow: 'Bold & Fluid', crumb: 'Unisex' },
+    niche:    { title: 'Niche & Rare',        eyebrow: "Collector's Picks", crumb: 'Niche' },
+    designer: { title: 'Designer Fragrances', eyebrow: 'Iconic Houses', crumb: 'Designer' },
+  };
+  let meta = { title: 'All Fragrances', eyebrow: 'Our Collection', crumb: 'All Fragrances' };
+  if (state.cats.size === 1) {
+    const cat = [...state.cats][0];
+    if (labels[cat]) meta = labels[cat];
+  } else if (state.tags.has('sale')) {
+    meta = { title: 'Sale Fragrances', eyebrow: 'Up to 40% Off', crumb: 'Sale' };
+  } else if (state.tags.has('niche')) {
+    meta = labels.niche;
+  } else if (state.tags.has('designer')) {
+    meta = labels.designer;
+  }
+  document.getElementById('catTitle').textContent    = meta.title;
+  document.getElementById('catEyebrow').textContent  = meta.eyebrow;
+  document.getElementById('bcrumbLabel').textContent = meta.crumb;
+  document.title = meta.title + ' — Scentorium BD';
+}
+
+/* ═══ MAIN FILTER + RENDER ═══ */
+function filterCatalog() {
+  state.search = document.getElementById('catSearch').value.trim().toLowerCase();
+  state.sort   = document.getElementById('sortSelect').value;
+
+  let list = CAT_PRODUCTS.map((p, i) => ({ ...p, _i: i }));
+
+  // Gender / category
+  if (state.cats.size > 0) list = list.filter(p => state.cats.has(p.cat));
+
+  // Brands
+  if (state.brands.size > 0) list = list.filter(p => state.brands.has(p.br));
+
+  // Tags (OR logic across selected)
+  if (state.tags.size > 0) {
+    list = list.filter(p => {
+      for (const t of state.tags) {
+        if (t === 'sale' && (p.badge === 'sale' || p.was)) return true;
+        if (t === 'new'  && p.badge === 'new') return true;
+        if (t === 'niche' && p.tag === 'niche') return true;
+        if (t === 'designer' && p.tag === 'designer') return true;
+      }
+      return false;
+    });
+  }
+
+  // Volume
+  if (state.vols.size > 0) list = list.filter(p => state.vols.has(p.v));
+
+  // Price range
+  list = list.filter(p => p.p >= state.priceMin && p.p <= state.priceMax);
+
+  // Search
+  if (state.search) {
+    list = list.filter(p =>
+      p.n.toLowerCase().includes(state.search) ||
+      p.br.toLowerCase().includes(state.search)
+    );
+  }
+
+  // Sort
+  if (state.sort === 'price-asc')  list.sort((a,b) => a.p - b.p);
+  else if (state.sort === 'price-desc') list.sort((a,b) => b.p - a.p);
+  else if (state.sort === 'name-asc')   list.sort((a,b) => a.n.localeCompare(b.n));
+  else if (state.sort === 'sale')  list.sort((a,b) => (b.was?1:0) - (a.was?1:0));
+  else if (state.sort === 'new')   list.sort((a,b) => (b.badge==='new'?1:0) - (a.badge==='new'?1:0));
+
+  renderGrid(list);
+  updateActiveChips();
+  updatePageHeader();
+
+  // Sync URL
+  const url = new URL(location.href);
+  if (state.cats.size === 1) url.searchParams.set('cat', [...state.cats][0]);
+  else url.searchParams.delete('cat');
+  history.replaceState({}, '', url);
+}
+
+function renderGrid(list) {
+  const grid  = document.getElementById('catalogGrid');
+  const empty = document.getElementById('catEmpty');
+  const count = document.getElementById('resultCount');
+  const tbCount = document.getElementById('topbarCount');
+  const txt = list.length + ' product' + (list.length !== 1 ? 's' : '');
+  count.textContent = txt;
+  tbCount.textContent = txt;
+
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = list.map((p, idx) => {
+    const img = productImg(p._i);
+    const discount = p.was ? Math.round((1 - p.p / p.was) * 100) : 0;
+    return `
+    <div class="cpc rv" style="transition-delay:${idx * 25}ms" onclick="location.href='product.html?id=${p._i}'">
+      <div class="cpc-img">
+        <img class="cpc-photo" src="${img}" alt="${p.n}" loading="lazy">
+        <div class="cpc-vol">${p.v}</div>
+        <button class="cpc-wish" onclick="event.stopPropagation()" aria-label="Wishlist">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        ${p.badge === 'new'  ? '<div class="cpc-badge new">New</div>' : ''}
+        ${p.badge === 'sale' ? `<div class="cpc-badge sale">−${discount}%</div>` : ''}
+      </div>
+      <div class="cpc-info">
+        <div class="cpc-br">${p.br}</div>
+        <div class="cpc-name">${p.n}</div>
+        <div class="cpc-row">
+          <div>
+            <span class="cpc-price gprice">BDT ${p.p.toLocaleString()}</span>
+            ${p.was ? `<span class="cpc-old">BDT ${p.was.toLocaleString()}</span>` : ''}
+          </div>
+          <button class="cpc-cart" onclick="event.stopPropagation()" aria-label="Quick view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <a href="product.html?id=${p._i}" class="cpc-shop" onclick="event.stopPropagation()">View Product</a>
+      </div>
+    </div>`;
+  }).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.cpc.rv').forEach(el => el.classList.add('in'));
+  }, 60);
+}
+
+/* ═══ CLEAR ALL ═══ */
+function clearFilters() {
+  state.cats.clear();
+  state.brands.clear();
+  state.tags.clear();
+  state.vols.clear();
+  state.concs.clear();
+  state.priceMin = 0;
+  state.priceMax = PRICE_MAX;
+  state.search = '';
+  state.sort = 'default';
+  document.getElementById('catSearch').value = '';
+  document.getElementById('sortSelect').value = 'default';
+  document.getElementById('priceMin').value = '';
+  document.getElementById('priceMax').value = '';
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.conc-opt').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.price-preset').forEach(b => b.classList.remove('active'));
+  brandShowAll = false;
+  buildBrandList();
+  initPriceSlider();
+  history.replaceState({}, '', location.pathname);
+  filterCatalog();
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+function rvItems() {
+  document.querySelectorAll('.cpc.rv:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight - 40) el.classList.add('in');
+  });
+}
+window.addEventListener('scroll', rvItems, { passive:true });
+
+/* ═══ INIT ═══ */
+document.addEventListener('DOMContentLoaded', () => {
+  buildCatList();
+  buildBrandList();
+  buildTagQtys();
+  buildVolList();
+  initPriceSlider();
+  readURLParams();
+  filterCatalog();
+});
+</script>
+<script src="script.js"></script>
+<script src="converter.js"></script>
+</html>

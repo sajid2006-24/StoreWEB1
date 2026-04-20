@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scentorium BD — Luxury Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="./photos/fcf7010b-7b6c-4e13-98f2-b3615d4d8bdb.png">
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="mbar">
+  <div class="mtrack">
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Use Code SCENTORIUM15 for 15% Off First Order</span>
+    <span>50,000+ Happy Clients Across Bangladesh</span>
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Use Code SCENTORIUM15 for 15% Off First Order</span>
+    <span>50,000+ Happy Clients Across Bangladesh</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#" class="logo"><span class="logo-n">Scentorium BD</span></a>
+        <div class="srch">
+      <svg class="srch-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="srch-in" type="text" placeholder="Search for product or brands...">
+    </div>
+    <div class="hacts">
+      <button class="hact" id="acctBtn" type="button" data-panel="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </button>
+      <button class="hact" id="wishlistBtn" type="button" data-panel="wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="hbadge" id="wishlistCount">0</div>
+        Wishlist
+      </button>
+      <button class="hact" id="cartBtn" type="button" data-panel="cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="hbadge" id="cartCount">0</div>
+        Cart
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="nav-a on" href="#">HOME</a>
+    <a class="nav-a" href="catalog.html">CATALOG</a>
+    <a class="nav-a" href="catalog.html?cat=men">FOR HIM</a>
+    <a class="nav-a" href="catalog.html?cat=women">FOR HER</a>
+    <a class="nav-a" href="catalog.html?cat=unisex">UNISEX</a>
+    <a class="nav-a" href="catalog.html?cat=niche">NICHE</a>
+    <a class="nav-a" href="catalog.html?cat=designer">DESIGNER</a>
+    <a class="nav-a nav-sale" href="catalog.html?tag=sale">SALE</a>
+    <a class="nav-a" href="contact.html">CONTACT</a>
+  </div>
+</nav>
+
+<!-- PROMO STRIP -->
+<div class="ps">
+  <div class="ps-in">
+    <div class="pp"><div class="pp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span><strong>100% Authentic</strong> Verified Stock</span></div>
+    <div class="pp"><div class="pp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><span><strong>Free Shipping</strong> Above BDT 3,000</span></div>
+    <div class="pp"><div class="pp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg></div><span><strong>Easy Returns</strong> 7-Day Policy</span></div>
+    <div class="pp"><div class="pp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><span><strong>Cash on Delivery</strong> Nationwide</span></div>
+    <div class="pp"><div class="pp-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><span><strong>Gift Packaging</strong> Every Order</span></div>
+  </div>
+</div>
+
+<!-- HERO (clickable banner — no buttons) -->
+<div class="hw">
+  <a href="catalog.html" class="hero" id="heroBanner">
+    <img class="hero-bg-img" src="photos/hero-banner.jpg" alt="Luxury fragrances at Scentorium BD">
+  </a>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-banner-wrap">
+  <a href="catalog.html" class="cat-banner-link">
+    
+  </a>
+</div>
+<div class="bg-w sec" style="padding-top:16px"><div class="pw">
+  <div class="catrow" id="catRow"></div>
+</div></div>
+
+<!-- BRAND LOGO MARQUEE -->
+<div class="blm-wrap">
+  <div class="blm-track">
+    <a href="catalog.html?brand=chanel" class="blm-item"><img src="https://logo.clearbit.com/chanel.com" alt="Chanel" onerror="this.parentElement.innerHTML='<span class=blm-fb>CHANEL</span>'"></a>
+    <a href="catalog.html?brand=dior" class="blm-item"><img src="https://logo.clearbit.com/dior.com" alt="Dior" onerror="this.parentElement.innerHTML='<span class=blm-fb>DIOR</span>'"></a>
+    <a href="catalog.html?brand=creed" class="blm-item"><img src="https://logo.clearbit.com/creedperfume.com" alt="Creed" onerror="this.parentElement.innerHTML='<span class=blm-fb>CREED</span>'"></a>
+    <a href="catalog.html?brand=tomford" class="blm-item"><img src="https://logo.clearbit.com/tomford.com" alt="Tom Ford" onerror="this.parentElement.innerHTML='<span class=blm-fb>TOM FORD</span>'"></a>
+    <a href="catalog.html?brand=byredo" class="blm-item"><img src="https://logo.clearbit.com/byredo.com" alt="Byredo" onerror="this.parentElement.innerHTML='<span class=blm-fb>BYREDO</span>'"></a>
+    <a href="catalog.html?brand=hermes" class="blm-item"><img src="https://logo.clearbit.com/hermes.com" alt="Hermès" onerror="this.parentElement.innerHTML='<span class=blm-fb>HERMÈS</span>'"></a>
+    <a href="catalog.html?brand=jomalone" class="blm-item"><img src="https://logo.clearbit.com/jomalone.com" alt="Jo Malone" onerror="this.parentElement.innerHTML='<span class=blm-fb>JO MALONE</span>'"></a>
+    <a href="catalog.html?brand=ysl" class="blm-item"><img src="https://logo.clearbit.com/ysl.com" alt="YSL" onerror="this.parentElement.innerHTML='<span class=blm-fb>YSL</span>'"></a>
+    <a href="catalog.html?brand=guerlain" class="blm-item"><img src="https://logo.clearbit.com/guerlain.com" alt="Guerlain" onerror="this.parentElement.innerHTML='<span class=blm-fb>GUERLAIN</span>'"></a>
+    <a href="catalog.html?brand=mfk" class="blm-item"><img src="https://logo.clearbit.com/maisonfrancisku rkdjian.com" alt="MFK" onerror="this.parentElement.innerHTML='<span class=blm-fb>MFK</span>'"></a>
+    <a href="catalog.html?brand=amouage" class="blm-item"><img src="https://logo.clearbit.com/amouage.com" alt="Amouage" onerror="this.parentElement.innerHTML='<span class=blm-fb>AMOUAGE</span>'"></a>
+    <a href="catalog.html?brand=lelabo" class="blm-item"><img src="https://logo.clearbit.com/lelabofragrances.com" alt="Le Labo" onerror="this.parentElement.innerHTML='<span class=blm-fb>LE LABO</span>'"></a>
+    <a href="catalog.html?brand=diptyque" class="blm-item"><img src="https://logo.clearbit.com/diptyqueparis.com" alt="Diptyque" onerror="this.parentElement.innerHTML='<span class=blm-fb>DIPTYQUE</span>'"></a>
+    <a href="catalog.html?brand=xerjoff" class="blm-item"><img src="https://logo.clearbit.com/xerjoff.com" alt="Xerjoff" onerror="this.parentElement.innerHTML='<span class=blm-fb>XERJOFF</span>'"></a>
+    <a href="catalog.html?brand=gucci" class="blm-item"><img src="https://logo.clearbit.com/gucci.com" alt="Gucci" onerror="this.parentElement.innerHTML='<span class=blm-fb>GUCCI</span>'"></a>
+    <a href="catalog.html?brand=givenchy" class="blm-item"><img src="https://logo.clearbit.com/givenchy.com" alt="Givenchy" onerror="this.parentElement.innerHTML='<span class=blm-fb>GIVENCHY</span>'"></a>
+    <a href="catalog.html?brand=valentino" class="blm-item"><img src="https://logo.clearbit.com/valentino.com" alt="Valentino" onerror="this.parentElement.innerHTML='<span class=blm-fb>VALENTINO</span>'"></a>
+    <a href="catalog.html?brand=armani" class="blm-item"><img src="https://logo.clearbit.com/armani.com" alt="Armani" onerror="this.parentElement.innerHTML='<span class=blm-fb>ARMANI</span>'"></a>
+    <a href="catalog.html?brand=kilian" class="blm-item"><img src="https://logo.clearbit.com/kilianparis.com" alt="Kilian" onerror="this.parentElement.innerHTML='<span class=blm-fb>KILIAN</span>'"></a>
+    <a href="catalog.html?brand=fredericmalle" class="blm-item"><img src="https://logo.clearbit.com/fredericmalle.com" alt="Frederic Malle" onerror="this.parentElement.innerHTML='<span class=blm-fb>F.MALLE</span>'"></a>
+    <!-- duplicate set for seamless loop -->
+    <a href="catalog.html?brand=chanel" class="blm-item"><img src="https://logo.clearbit.com/chanel.com" alt="Chanel" onerror="this.parentElement.innerHTML='<span class=blm-fb>CHANEL</span>'"></a>
+    <a href="catalog.html?brand=dior" class="blm-item"><img src="https://logo.clearbit.com/dior.com" alt="Dior" onerror="this.parentElement.innerHTML='<span class=blm-fb>DIOR</span>'"></a>
+    <a href="catalog.html?brand=creed" class="blm-item"><img src="https://logo.clearbit.com/creedperfume.com" alt="Creed" onerror="this.parentElement.innerHTML='<span class=blm-fb>CREED</span>'"></a>
+    <a href="catalog.html?brand=tomford" class="blm-item"><img src="https://logo.clearbit.com/tomford.com" alt="Tom Ford" onerror="this.parentElement.innerHTML='<span class=blm-fb>TOM FORD</span>'"></a>
+    <a href="catalog.html?brand=byredo" class="blm-item"><img src="https://logo.clearbit.com/byredo.com" alt="Byredo" onerror="this.parentElement.innerHTML='<span class=blm-fb>BYREDO</span>'"></a>
+    <a href="catalog.html?brand=hermes" class="blm-item"><img src="https://logo.clearbit.com/hermes.com" alt="Hermès" onerror="this.parentElement.innerHTML='<span class=blm-fb>HERMÈS</span>'"></a>
+    <a href="catalog.html?brand=jomalone" class="blm-item"><img src="https://logo.clearbit.com/jomalone.com" alt="Jo Malone" onerror="this.parentElement.innerHTML='<span class=blm-fb>JO MALONE</span>'"></a>
+    <a href="catalog.html?brand=ysl" class="blm-item"><img src="https://logo.clearbit.com/ysl.com" alt="YSL" onerror="this.parentElement.innerHTML='<span class=blm-fb>YSL</span>'"></a>
+    <a href="catalog.html?brand=guerlain" class="blm-item"><img src="https://logo.clearbit.com/guerlain.com" alt="Guerlain" onerror="this.parentElement.innerHTML='<span class=blm-fb>GUERLAIN</span>'"></a>
+    <a href="catalog.html?brand=mfk" class="blm-item"><img src="https://logo.clearbit.com/maisonfrancisku rkdjian.com" alt="MFK" onerror="this.parentElement.innerHTML='<span class=blm-fb>MFK</span>'"></a>
+    <a href="catalog.html?brand=amouage" class="blm-item"><img src="https://logo.clearbit.com/amouage.com" alt="Amouage" onerror="this.parentElement.innerHTML='<span class=blm-fb>AMOUAGE</span>'"></a>
+    <a href="catalog.html?brand=lelabo" class="blm-item"><img src="https://logo.clearbit.com/lelabofragrances.com" alt="Le Labo" onerror="this.parentElement.innerHTML='<span class=blm-fb>LE LABO</span>'"></a>
+    <a href="catalog.html?brand=diptyque" class="blm-item"><img src="https://logo.clearbit.com/diptyqueparis.com" alt="Diptyque" onerror="this.parentElement.innerHTML='<span class=blm-fb>DIPTYQUE</span>'"></a>
+    <a href="catalog.html?brand=xerjoff" class="blm-item"><img src="https://logo.clearbit.com/xerjoff.com" alt="Xerjoff" onerror="this.parentElement.innerHTML='<span class=blm-fb>XERJOFF</span>'"></a>
+    <a href="catalog.html?brand=gucci" class="blm-item"><img src="https://logo.clearbit.com/gucci.com" alt="Gucci" onerror="this.parentElement.innerHTML='<span class=blm-fb>GUCCI</span>'"></a>
+    <a href="catalog.html?brand=givenchy" class="blm-item"><img src="https://logo.clearbit.com/givenchy.com" alt="Givenchy" onerror="this.parentElement.innerHTML='<span class=blm-fb>GIVENCHY</span>'"></a>
+    <a href="catalog.html?brand=valentino" class="blm-item"><img src="https://logo.clearbit.com/valentino.com" alt="Valentino" onerror="this.parentElement.innerHTML='<span class=blm-fb>VALENTINO</span>'"></a>
+    <a href="catalog.html?brand=armani" class="blm-item"><img src="https://logo.clearbit.com/armani.com" alt="Armani" onerror="this.parentElement.innerHTML='<span class=blm-fb>ARMANI</span>'"></a>
+    <a href="catalog.html?brand=kilian" class="blm-item"><img src="https://logo.clearbit.com/kilianparis.com" alt="Kilian" onerror="this.parentElement.innerHTML='<span class=blm-fb>KILIAN</span>'"></a>
+    <a href="catalog.html?brand=fredericmalle" class="blm-item"><img src="https://logo.clearbit.com/fredericmalle.com" alt="Frederic Malle" onerror="this.parentElement.innerHTML='<span class=blm-fb>F.MALLE</span>'"></a>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="bg-p sec"><div class="pw">
+  <div class="sec-head"><div><p class="ey">Curated For You</p><h2 class="sh">Featured Fragrances</h2></div><a href="catalog.html" class="va">View All →</a></div>
+  <div class="pgrid" id="featGrid"></div>
+</div></div>
+
+<!-- DAILY DEALS -->
+<div class="bg-w sec"><div class="pw">
+  <div class="sec-head"><div><p class="ey">Limited Time</p><h2 class="sh">Daily Deals</h2></div><a href="catalog.html?tag=sale" class="va">View All Deals →</a></div>
+  <div class="dgrid" id="dealsGrid"></div>
+</div></div>
+
+<!-- GIFT SETS -->
+<div class="bg-tp sec"><div class="pw">
+  <div class="sec-head"><div><p class="ey">Perfect Presents</p><h2 class="sh">Gift Sets</h2></div><a href="catalog.html?tag=gift" class="va">View All →</a></div>
+  <div class="ggrid" id="giftGrid"></div>
+</div></div>
+
+
+<!-- SCENT WALL -->
+<div class="bg-w sec"><div class="pw">
+  <div class="sec-head"><div><p class="ey">Prestigious Houses</p><h2 class="sh">The Scent Wall</h2></div></div>
+  <div class="sw-wrap">
+
+    <div class="sw-col">
+      <div class="sw-avatar">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=144&h=144&fit=crop&crop=face" alt="For Him">
+      </div>
+      <p class="sw-title">Featured Brands for Him</p>
+      <div class="sw-pills">
+        <a href="catalog.html?brand=creed&cat=men" class="sw-pill">Creed <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=tomford&cat=men" class="sw-pill">Tom Ford <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=dior&cat=men" class="sw-pill">Dior <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=amouage&cat=men" class="sw-pill">Amouage <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=hermes&cat=men" class="sw-pill">Hermès <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=xerjoff&cat=men" class="sw-pill">Xerjoff <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=initio&cat=men" class="sw-pill">Initio <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=pdm&cat=men" class="sw-pill">PDM <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=rojadove&cat=men" class="sw-pill">Roja Dove <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=kilian&cat=men" class="sw-pill">Kilian <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=panerai&cat=men" class="sw-pill">Panerai <span class="sw-arr">›</span></a>
+      </div>
+      <a href="catalog.html?cat=men" class="sw-btn">View all Men's</a>
+    </div>
+
+    <div class="sw-col sw-col-mid">
+      <div class="sw-avatar">
+        <img src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=144&h=144&fit=crop&crop=face" alt="Unisex">
+      </div>
+      <p class="sw-title">Featured Brands for All</p>
+      <div class="sw-pills">
+        <a href="catalog.html?brand=byredo&cat=unisex" class="sw-pill">Byredo <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=lelabo&cat=unisex" class="sw-pill">Le Labo <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=mfk&cat=unisex" class="sw-pill">MFK <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=diptyque&cat=unisex" class="sw-pill">Diptyque <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=jomalone&cat=unisex" class="sw-pill">Jo Malone <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=fredericmalle&cat=unisex" class="sw-pill">Frederic Malle <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=nishane&cat=unisex" class="sw-pill">Nishane <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=memo&cat=unisex" class="sw-pill">Memo Paris <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=vilhelm&cat=unisex" class="sw-pill">Vilhelm <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=histoires&cat=unisex" class="sw-pill">Histoires DP <span class="sw-arr">›</span></a>
+      </div>
+      <a href="catalog.html?cat=unisex" class="sw-btn">View all Unisex</a>
+    </div>
+
+    <div class="sw-col">
+      <div class="sw-avatar">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=144&h=144&fit=crop&crop=face" alt="For Her">
+      </div>
+      <p class="sw-title">Featured Brands for Her</p>
+      <div class="sw-pills">
+        <a href="catalog.html?brand=chanel&cat=women" class="sw-pill">Chanel <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=ysl&cat=women" class="sw-pill">YSL <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=guerlain&cat=women" class="sw-pill">Guerlain <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=lancome&cat=women" class="sw-pill">Lancôme <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=gucci&cat=women" class="sw-pill">Gucci <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=dior&cat=women" class="sw-pill">Dior <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=valentino&cat=women" class="sw-pill">Valentino <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=armani&cat=women" class="sw-pill">Armani <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=givenchy&cat=women" class="sw-pill">Givenchy <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=burberry&cat=women" class="sw-pill">Burberry <span class="sw-arr">›</span></a>
+        <a href="catalog.html?brand=versace&cat=women" class="sw-pill">Versace <span class="sw-arr">›</span></a>
+      </div>
+      <a href="catalog.html?cat=women" class="sw-btn">View all Women's</a>
+    </div>
+
+  </div>
+</div></div>
+
+<!-- TREND MARKET -->
+<div class="bg-w sec"><div class="pw">
+  <div class="sec-head"><div><p class="ey">What's Trending</p><h2 class="sh">Trend Market</h2></div><a href="catalog.html" class="va">Browse Catalog â†'</a></div>
+  <div class="tgrid" id="trendGrid"></div>
+  <div class="tctas">
+    <button class="bot" id="lmBtn" onclick="loadMore()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>See More Fragrances</button>
+    <a href="catalog.html" class="bt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Explore Full Catalog</a>
+  </div>
+</div></div>
+
+<!-- TESTIMONIALS -->
+<div class="bg-w sec">
+  <div class="pw"><div class="sec-head"><div><p class="ey">Client Stories</p><h2 class="sh">What Our Clients Say</h2></div></div></div>
+  <div class="tbelt" id="testiBelt"></div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl">
+  <div class="nli">
+    <p class="ey">Stay Connected</p>
+    <h2 class="nlh">Join the Scentorium Circle</h2>
+    <p class="nls">Exclusive offers, new arrivals & fragrance guides — straight to your inbox.</p>
+    <div class="nlf"><input class="nlinput" type="email" placeholder="Enter your email address"><button class="nlbtn">Subscribe</button></div>
+    <p class="nlnote">No spam, ever. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ftb">
+    <div class="ftrust">
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><strong>100% Authentic</strong> Guaranteed</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span><strong>Fast Delivery</strong> Nationwide</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg><span><strong>Easy Returns</strong> 7-Day</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg><span><strong>Expert Support</strong> Chat / Call</span></div>
+      <div class="fti"><svg class="ftic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span><strong>Gift Packaging</strong> Complimentary</span></div>
+    </div>
+  </div>
+  <div class="fmain">
+    <div>
+      <div class="fbl"><div class="flic">S</div><span class="fbname">Scentorium BD</span></div>
+      <p class="ftag">Bangladesh's most trusted destination for 100% authentic luxury fragrances. Sourced directly, delivered with love from Dhaka.</p>
+      <div class="fsocs">
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+        <a href="#" class="fsoc"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="fct" onclick="ftog(this)">Customer Service<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="flinks">
+        <a href="tracking.html" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Track My Order</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>Returns & Exchanges</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Shipping Info</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</a>
+        <a href="contact.html" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact Support</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct" onclick="ftog(this)">About Us<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="flinks">
+        <a href="about.html" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Our Story</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Authenticity Promise</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Careers</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2"/></svg>Press</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct" onclick="ftog(this)">Policies<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="flinks">
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Privacy Policy</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Terms & Conditions</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>Return Policy</a>
+        <a href="#" class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Cookie Policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">Get in Touch</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:9px;align-items:flex-start"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span style="font-size:.8rem;color:var(--txl);line-height:1.55">Gulshan-2, Dhaka 1212<br>Bangladesh</span></div>
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg><a href="tel:+8801700000000" style="font-size:.8rem;color:var(--txl)">+880 1700-000000</a></div>
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:hello@scentorium.com.bd" style="font-size:.8rem;color:var(--txl)">hello@scentorium.com.bd</a></div>
+        <div style="display:flex;gap:9px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--t)" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="font-size:.8rem;color:var(--txl)">Sat–Thu: 10am–8pm</span></div>
+        <div style="margin-top:6px"><p style="font-size:.63rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txl);margin-bottom:8px">Newsletter</p><div style="display:flex;border:1.5px solid var(--bdr);border-radius:7px;overflow:hidden"><input type="email" placeholder="Your email" style="flex:1;border:none;outline:none;padding:9px 12px;font-size:.78rem;font-family:'Jost',sans-serif;background:var(--pearl)"><button style="background:var(--t);color:#fff;padding:0 14px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;border:none;cursor:pointer">Join</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Scentorium BD. All rights reserved. Crafted with ♡ in Dhaka.</span>
+    <div class="fpays"><div class="fpay">bKash</div><div class="fpay">Nagad</div><div class="fpay">Visa</div><div class="fpay">Mastercard</div><div class="fpay">COD</div></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801700000000" class="wa" target="_blank" rel="noopener">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+<script src="script.js"></script>
+<script src="converter.js"></script>
+</body>
+</html>
+
+
+

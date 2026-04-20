@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Scentorium BD · Luxury Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./photos/fcf7010b-7b6c-4e13-98f2-b3615d4d8bdb.png">
+<link rel="stylesheet" href="checkout.css">
+<style>
+/* ── EMPTY CART STATE ── */
+#emptyCartState{
+  display:none;
+  text-align:center;
+  padding:60px 24px 80px;
+}
+.empty-cart-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--tp);border:2px solid var(--tl);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;color:var(--t);
+}
+.empty-cart-title{
+  font-family:var(--fd);font-size:1.8rem;font-weight:400;
+  color:var(--tx);margin-bottom:8px;
+}
+.empty-cart-sub{
+  font-size:.88rem;color:var(--txl);line-height:1.7;margin-bottom:28px;
+}
+.empty-cart-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:10px;
+  background:linear-gradient(135deg,var(--t),var(--teal));
+  color:#fff;font-size:.8rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 4px 18px rgba(10,186,181,.28);
+  text-decoration:none;
+}
+.empty-cart-btn:hover{opacity:.88}
+
+/* ── ITEM COUNT LABEL ── */
+.ck-item-count{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--txl);
+  margin-bottom:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ MARQUEE ══ -->
+<div class="mbar">
+  <div class="mtrack">
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Secure Checkout · SSL Encrypted</span>
+    <span>Free Delivery on Orders Above BDT 3,000</span>
+    <span>100% Authentic · Certified Origin</span>
+    <span>Same-Day Delivery in Dhaka</span>
+    <span>Cash on Delivery Available</span>
+    <span>Gift-Ready Packaging — Every Order</span>
+    <span>Secure Checkout · SSL Encrypted</span>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="index.html" class="logo"><span class="logo-n">Scentorium BD</span></a>
+    <div class="srch">
+      <svg class="srch-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="srch-in" type="text" placeholder="Search for product or brands...">
+    </div>
+    <div class="hacts">
+      <button class="hact" id="acctBtn" type="button" data-panel="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </button>
+      <button class="hact" id="wishlistBtn" type="button" data-panel="wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="hbadge" id="wishlistCount">0</div>
+        Wishlist
+      </button>
+      <button class="hact" id="cartBtn" type="button" data-panel="cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="hbadge" id="cartCount">0</div>
+        Cart
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="nav-a" href="index.html">HOME</a>
+    <a class="nav-a" href="catalog.html">CATALOG</a>
+    <a class="nav-a" href="catalog.html?cat=men">FOR HIM</a>
+    <a class="nav-a" href="catalog.html?cat=women">FOR HER</a>
+    <a class="nav-a" href="catalog.html?cat=unisex">UNISEX</a>
+    <a class="nav-a" href="catalog.html?cat=niche">NICHE</a>
+    <a class="nav-a" href="catalog.html?cat=designer">DESIGNER</a>
+    <a class="nav-a nav-sale" href="catalog.html?tag=sale">SALE</a>
+    <a class="nav-a" href="contact.html">CONTACT</a>
+  </div>
+</nav>
+
+<!-- ══ CHECKOUT STEPS ══ -->
+<div class="ck-steps-bar">
+  <div class="ck-steps-inner">
+    <div class="hstep done" id="step1"><div class="hstep-num">✓</div><span>Cart</span></div>
+    <div class="hstep-sep"></div>
+    <div class="hstep active" id="step2"><div class="hstep-num">2</div><span>Details</span></div>
+    <div class="hstep-sep"></div>
+    <div class="hstep" id="step3"><div class="hstep-num">3</div><span>Payment</span></div>
+    <div class="hstep-sep"></div>
+    <div class="hstep" id="step4"><div class="hstep-num">4</div><span>Confirm</span></div>
+    <div class="hdr-secure" style="margin-left:auto">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      SSL Secured
+    </div>
+  </div>
+</div>
+<style>
+.ck-steps-bar{background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--bdr,#C2E9E7);padding:10px 0}
+.ck-steps-inner{max-width:1420px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px}
+</style>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="ck-bread">
+  <a href="index.html">Home</a>
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="index.html">Cart</a>
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span>Checkout</span>
+</div>
+
+<!-- ══ EMPTY CART STATE (shown when cart is empty) ══ -->
+<div id="emptyCartState">
+  <div class="empty-cart-icon">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+  </div>
+  <div class="empty-cart-title">Your cart is empty</div>
+  <p class="empty-cart-sub">
+    Add some fragrances to your cart before checking out.
+  </p>
+  <a href="index.html" class="empty-cart-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </svg>
+    Continue Shopping
+  </a>
+</div>
+
+<!-- ══ MAIN CHECKOUT LAYOUT (hidden when cart is empty) ══ -->
+<div class="ck-wrap" id="checkoutForm">
+
+  <!-- ════ LEFT COLUMN ════ -->
+  <div class="ck-left">
+
+    <!-- ── 1. CONTACT INFORMATION ── -->
+    <div class="ck-card">
+      <div class="ck-section-title">
+        <div class="ck-section-num">1</div>
+        <div class="ck-section-label">Contact Information</div>
+      </div>
+      <div class="ck-grid">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="Rafiq" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="Ahmed" autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="hello@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+880 1700-000000" autocomplete="tel">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. SHIPPING ADDRESS ── -->
+    <div class="ck-card">
+      <div class="ck-section-title">
+        <div class="ck-section-num">2</div>
+        <div class="ck-section-label">Shipping Address</div>
+      </div>
+      <div class="ck-grid" style="margin-bottom:14px">
+        <div class="field ck-full">
+          <label for="address">Street Address</label>
+          <input type="text" id="address" placeholder="House 12, Road 4, Block C" autocomplete="street-address">
+        </div>
+        <div class="field">
+          <label for="area">Area / Thana</label>
+          <input type="text" id="area" placeholder="Gulshan-2">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <select id="city">
+            <option value="">Select city</option>
+            <option>Dhaka</option>
+            <option>Chittagong</option>
+            <option>Sylhet</option>
+            <option>Rajshahi</option>
+            <option>Khulna</option>
+            <option>Barishal</option>
+            <option>Comilla</option>
+            <option>Mymensingh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="postal">Postal Code</label>
+          <input type="text" id="postal" placeholder="1212" maxlength="4">
+        </div>
+        <div class="field">
+          <label>Country</label>
+          <input type="text" value="Bangladesh" readonly style="opacity:.6">
+        </div>
+      </div>
+
+      <!-- Delivery options -->
+      <div style="margin-top:6px">
+        <div style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txm);margin-bottom:10px">
+          Delivery Method
+        </div>
+        <div class="delivery-opts">
+          <div class="delivery-opt selected" onclick="selectDelivery(this,'standard')">
+            <div class="do-top">
+              <span class="do-name">Standard</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="do-price" id="stdPrice">Free</span>
+                <div class="do-radio"></div>
+              </div>
+            </div>
+            <div class="do-sub">2–3 business days</div>
+          </div>
+          <div class="delivery-opt" onclick="selectDelivery(this,'express')">
+            <div class="do-top">
+              <span class="do-name">Same-Day Express</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="do-price">BDT 120</span>
+                <div class="do-radio"></div>
+              </div>
+            </div>
+            <div class="do-sub">Dhaka only · Before 6 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. PAYMENT METHOD ── -->
+    <div class="ck-card">
+      <div class="ck-section-title">
+        <div class="ck-section-num">3</div>
+        <div class="ck-section-label">Payment Method</div>
+      </div>
+
+      <div class="pay-tabs" id="payTabs">
+        <!-- Card -->
+        <button class="pay-tab selected" data-method="card" onclick="selectPayMethod(this)">
+          <svg class="pay-logo-svg" width="36" height="22" viewBox="0 0 36 22">
+            <rect x=".5" y=".5" width="35" height="21" rx="3.5" fill="#F4F9F9" stroke="#D4ECEB"/>
+            <rect x="0" y="6" width="36" height="5" fill="#0ABAB5" opacity=".8"/>
+            <rect x="4" y="14" width="8" height="2" rx="1" fill="#0ABAB5" opacity=".6"/>
+            <rect x="14" y="14" width="8" height="2" rx="1" fill="#0ABAB5" opacity=".6"/>
+            <rect x="24" y="14" width="8" height="2" rx="1" fill="#0ABAB5" opacity=".6"/>
+          </svg>
+          Card
+        </button>
+        <!-- bKash -->
+        <button class="pay-tab" data-method="bkash" onclick="selectPayMethod(this)">
+          <img class="pay-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/18/Bkash_Logo.png" alt="bKash" onerror="this.style.display='none'">
+          bKash
+        </button>
+        <!-- Nagad -->
+        <button class="pay-tab" data-method="nagad" onclick="selectPayMethod(this)">
+          <img class="pay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nagad_Logo.svg/320px-Nagad_Logo.svg.png" alt="Nagad" onerror="this.style.display='none'">
+          Nagad
+        </button>
+        <!-- PayPal -->
+        <button class="pay-tab" data-method="paypal" onclick="selectPayMethod(this)">
+          <img class="pay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/320px-PayPal.svg.png" alt="PayPal" onerror="this.style.display='none'">
+          PayPal
+        </button>
+        <!-- Binance -->
+        <button class="pay-tab" data-method="binance" onclick="selectPayMethod(this)">
+          <img class="pay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Binance_Logo.svg/320px-Binance_Logo.svg.png" alt="Binance" onerror="this.style.display='none'">
+          Binance
+        </button>
+        <!-- COD -->
+        <button class="pay-tab" data-method="cod" onclick="selectPayMethod(this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0ABAB5" stroke-width="1.8">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M2 10h20"/><path d="M7 15h.01M11 15h2"/>
+          </svg>
+          Cash on Delivery
+        </button>
+      </div>
+
+      <!-- ── CARD PANEL ── -->
+      <div class="pay-panel active" id="panel-card">
+        <div class="ck-grid">
+          <div class="field ck-full">
+            <label for="cardNumber">Card Number</label>
+            <div class="card-num-wrap">
+              <input type="text" id="cardNumber"
+                     placeholder="1234  5678  9012  3456"
+                     maxlength="19" inputmode="numeric"
+                     oninput="onCardInput(this)"
+                     autocomplete="cc-number">
+              <div class="card-brand-badge" id="cardBrandBadge">
+                <img class="card-brand-logo" id="cardBrandLogo" src="" alt="">
+                <span class="card-brand-label" id="cardBrandLabel"></span>
+              </div>
+            </div>
+            <span class="field-hint" id="cardHint"></span>
+          </div>
+          <div class="field ck-full">
+            <label for="cardHolder">Cardholder Name</label>
+            <input type="text" id="cardHolder" placeholder="RAFIQ AHMED"
+                   style="text-transform:uppercase;letter-spacing:.08em"
+                   autocomplete="cc-name">
+          </div>
+          <div class="field">
+            <label for="cardExpiry">Expiry Date</label>
+            <input type="text" id="cardExpiry" placeholder="MM / YY"
+                   maxlength="7" oninput="onExpiryInput(this)"
+                   autocomplete="cc-exp">
+          </div>
+          <div class="field">
+            <label for="cardCvv">CVV / CVC</label>
+            <input type="password" id="cardCvv" placeholder="•••"
+                   maxlength="4" inputmode="numeric"
+                   autocomplete="cc-csc">
+          </div>
+        </div>
+        <div class="card-secure-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Your card data is encrypted end-to-end and never stored.
+        </div>
+      </div>
+
+      <!-- ── bKASH PANEL ── -->
+      <div class="pay-panel" id="panel-bkash">
+        <div class="mobile-pay-panel">
+          <img class="mpay-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/18/Bkash_Logo.png" alt="bKash" onerror="this.style.display='none'">
+          <div class="field">
+            <label for="bkashNum">bKash Mobile Number</label>
+            <input type="tel" id="bkashNum" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric">
+          </div>
+          <p class="mpay-info" style="margin-top:12px">
+            Enter your registered bKash number. You will receive a <strong>payment request</strong> on your bKash app after placing the order. Complete the payment within <strong>10 minutes</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── NAGAD PANEL ── -->
+      <div class="pay-panel" id="panel-nagad">
+        <div class="mobile-pay-panel">
+          <img class="mpay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nagad_Logo.svg/320px-Nagad_Logo.svg.png" alt="Nagad" onerror="this.style.display='none'">
+          <div class="field">
+            <label for="nagadNum">Nagad Mobile Number</label>
+            <input type="tel" id="nagadNum" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric">
+          </div>
+          <p class="mpay-info" style="margin-top:12px">
+            Enter your registered Nagad number. A <strong>USSD push request</strong> will be sent to your phone. Confirm with your Nagad PIN to complete the payment.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── PAYPAL PANEL ── -->
+      <div class="pay-panel" id="panel-paypal">
+        <div class="mobile-pay-panel">
+          <img class="mpay-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/320px-PayPal.svg.png" alt="PayPal" style="height:34px" onerror="this.style.display='none'">
+          <div class="field" style="margin-top:4px">
+            <label for="paypalEmail">PayPal Email</label>
+            <input type="email" id="paypalEmail" placeholder="you@paypal.com">
+          </div>
+          <p class="mpay-info" style="margin-top:12px">
+            You will be redirected to <strong>PayPal</strong> to complete your payment securely. International transactions may incur currency conversion fees.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── BINANCE PANEL ── -->
+      <div class="pay-panel" id="panel-binance">
+        <div class="crypto-panel">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Binance_Logo.svg/320px-Binance_Logo.svg.png" alt="Binance" style="height:26px" onerror="this.style.display='none'">
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--tx)">Pay with Binance Pay</div>
+              <div style="font-size:.68rem;color:var(--txl)">USDT (BEP-20) accepted</div>
+            </div>
+          </div>
+          <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txl);margin-bottom:6px">
+            USDT Wallet Address (BEP-20)
+          </div>
+          <div class="crypto-address">
+            <span style="flex:1">0x4B7F3a9D2c1E8A6b5C4d3F2e1A0B9C8d7E6F5a4B</span>
+            <button class="copy-btn" onclick="copyAddr(this)">Copy</button>
+          </div>
+          <div class="field">
+            <label for="txid">Transaction Hash (TxID)</label>
+            <input type="text" id="txid" placeholder="Paste your TxID after payment">
+          </div>
+          <p class="mpay-info" style="margin-top:10px">
+            Send the <strong>exact USDT amount</strong> to the address above on BEP-20 network. Paste your TxID after transfer. Order confirmed within <strong>15 minutes</strong> of verification.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── COD PANEL ── -->
+      <div class="pay-panel" id="panel-cod">
+        <div class="cod-panel">
+          <div class="cod-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <path d="M2 10h20"/><path d="M7 15h.01M11 15h2"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:.88rem;font-weight:700;color:var(--tx);margin-bottom:4px">Cash on Delivery</div>
+            <div style="font-size:.75rem;color:var(--txl);line-height:1.6">
+              Pay in cash when your order arrives. Available across all of Bangladesh. Our delivery partner will collect the payment at your door.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- end payment card -->
+
+    <!-- ── 4. ORDER NOTE ── -->
+    <div class="ck-card">
+      <div class="ck-section-title">
+        <div class="ck-section-num">4</div>
+        <div class="ck-section-label">
+          Order Note
+          <span style="font-size:.72rem;font-weight:400;color:var(--txl);font-family:'Jost',sans-serif;margin-left:4px">(optional)</span>
+        </div>
+      </div>
+      <div class="field">
+        <textarea id="orderNote"
+          placeholder="Gift message, special instructions, delivery notes..."
+          rows="3"
+          style="resize:vertical;border:1.5px solid var(--bdr);border-radius:10px;padding:12px 14px;background:var(--pearl);font-size:.85rem;color:var(--tx);outline:none;transition:border-color .2s,box-shadow .2s;width:100%"
+          onfocus="this.style.borderColor='var(--t)';this.style.boxShadow='0 0 0 3px rgba(10,186,181,.12)'"
+          onblur="this.style.borderColor='var(--bdr)';this.style.boxShadow=''"></textarea>
+      </div>
+    </div>
+
+  </div><!-- end left column -->
+
+  <!-- ════ RIGHT: ORDER SUMMARY ════ -->
+  <div class="ck-summary">
+    <div class="summary-card">
+      <div class="sum-title">Order Summary</div>
+
+      <!-- Item count label — filled by JS -->
+      <div class="ck-item-count" id="ckItemCount"></div>
+
+      <!-- Items — populated by checkout.js from localStorage -->
+      <div class="sum-items" id="sumItems"></div>
+
+      <div class="sum-divider"></div>
+
+      <!-- Summary actions (hidden when cart empty) -->
+      <div id="summaryActions">
+        <!-- Promo code -->
+        <div class="promo-wrap">
+          <input type="text" id="promoInput" placeholder="Promo code e.g. SCENTORIUM15">
+          <button onclick="applyPromo()">Apply</button>
+        </div>
+
+        <!-- Totals -->
+        <div class="sum-row">
+          <span class="lbl">Subtotal</span>
+          <span class="val" id="sumSubtotal">BDT 0</span>
+        </div>
+        <div class="sum-row free" id="sumDeliveryRow">
+          <span class="lbl">Delivery</span>
+          <span class="val" id="sumDelivery">Free</span>
+        </div>
+        <div class="sum-row" id="sumDiscountRow" style="display:none">
+          <span class="lbl">Discount</span>
+          <span class="val" style="color:#22c55e" id="sumDiscount">−BDT 0</span>
+        </div>
+        <div class="sum-total">
+          <span class="lbl">Total</span>
+          <span class="val" id="sumTotal">BDT 0</span>
+        </div>
+
+        <!-- Place order -->
+        <div style="margin-top:18px">
+          <button class="place-order-btn" onclick="placeOrder()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Place Order Securely
+          </button>
+          <div class="sum-secure">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            256-bit SSL encryption · PCI-DSS compliant
+          </div>
+        </div>
+
+        <!-- Trust pills -->
+        <div class="trust-strip">
+          <div class="trust-pill">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            100% Authentic
+          </div>
+          <div class="trust-pill">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Easy Returns
+          </div>
+          <div class="trust-pill">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Gift Packaging
+          </div>
+          <div class="trust-pill">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            COD Available
+          </div>
+        </div>
+      </div><!-- end summaryActions -->
+
+      <!-- Accepted payments (always visible) -->
+      <div class="accepted-pays" style="margin-top:16px">
+        <div class="accepted-pays-label">Accepted Payments</div>
+        <div class="accepted-pays-logos">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard" style="height:18px" onerror="this.style.display='none'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png"      alt="Visa"       style="height:14px" onerror="this.style.display='none'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Bkash_Logo.png"                                               alt="bKash"      style="height:16px" onerror="this.style.display='none'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Nagad_Logo.svg/200px-Nagad_Logo.svg.png"                alt="Nagad"      style="height:16px" onerror="this.style.display='none'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/200px-PayPal.svg.png"                        alt="PayPal"     style="height:14px" onerror="this.style.display='none'">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Binance_Logo.svg/200px-Binance_Logo.svg.png"             alt="Binance"    style="height:14px" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end summary -->
+
+</div><!-- end ck-wrap -->
+
+<!-- ══ SUCCESS OVERLAY ══ -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div class="success-title">Order Placed!</div>
+    <p class="success-sub">
+      Thank you for your order. You will receive a confirmation email shortly with your tracking details.
+    </p>
+    <div class="success-order">
+      Order ID: <strong id="successOrderId">#SCT-000000</strong>
+    </div>
+    <a href="index.html" class="success-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      Continue Shopping
+    </a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="checkout.js"></script>
+<script src="converter.js"></script>
+</body>
+</html>
